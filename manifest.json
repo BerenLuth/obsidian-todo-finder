@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "minAppVersion": "1.13.0",
   "description": "Browse your vault's folders, showing only notes with unchecked checkboxes.",
-  "author": "",
-  "isDesktopOnly": false
+  "author": "Fabio Rosada",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/BerenLuth"
 }
