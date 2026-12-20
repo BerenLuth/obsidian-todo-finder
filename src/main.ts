@@ -29,12 +29,12 @@ export default class TodoFinderPlugin extends Plugin {
 	}
 
 	async loadSettings(): Promise<void> {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+		const saved = (await this.loadData()) as Partial<TodoFinderSettings> | null;
+		this.settings = { ...DEFAULT_SETTINGS, ...saved };
 	}
 
-	/** Saves the settings and redraws every open panel with them. */
-	async saveSettings(): Promise<void> {
-		await this.saveData(this.settings);
+	/** Redraws every open panel, e.g. after a setting changed. */
+	refreshViews(): void {
 		for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_TODO_FINDER)) {
 			if (leaf.view instanceof TodoFinderView) leaf.view.refresh();
 		}

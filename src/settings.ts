@@ -1,4 +1,4 @@
-import { App, PluginSettingTab, Setting } from "obsidian";
+import { App, PluginSettingTab, SettingDefinitionItem } from "obsidian";
 import type TodoFinderPlugin from "./main";
 
 export interface TodoFinderSettings {
@@ -29,33 +29,28 @@ export class TodoFinderSettingTab extends PluginSettingTab {
 		super(app, plugin);
 	}
 
-	display(): void {
-		const { containerEl } = this;
-		containerEl.empty();
+	// Declarative settings (Obsidian 1.13+): Obsidian renders them and
+	// includes them in settings search. Values are read from and saved to
+	// this.plugin.settings by PluginSettingTab.
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		return [
+			{
+				name: "Count in progress tasks [/]",
+				desc: "Show notes that have tasks marked [/]. Unchecked tasks [ ] always count.",
+				aliases: ["status", "checkbox"],
+				control: { type: "toggle", key: "includeInProgress", defaultValue: DEFAULT_SETTINGS.includeInProgress },
+			},
+			{
+				name: "Count cancelled tasks [-]",
+				desc: "Show notes that have tasks marked [-]. Unchecked tasks [ ] always count.",
+				aliases: ["status", "checkbox"],
+				control: { type: "toggle", key: "includeCancelled", defaultValue: DEFAULT_SETTINGS.includeCancelled },
+			},
+		];
+	}
 
-		containerEl.createEl("p", {
-			cls: "setting-item-description",
-			text: "Unchecked checkboxes [ ] always count as open. Choose which other statuses count too.",
-		});
-
-		new Setting(containerEl)
-			.setName("Count in progress tasks [/]")
-			.setDesc("Show notes that have tasks marked [/].")
-			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.includeInProgress).onChange(async (value) => {
-					this.plugin.settings.includeInProgress = value;
-					await this.plugin.saveSettings();
-				}),
-			);
-
-		new Setting(containerEl)
-			.setName("Count cancelled tasks [-]")
-			.setDesc("Show notes that have tasks marked [-].")
-			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.includeCancelled).onChange(async (value) => {
-					this.plugin.settings.includeCancelled = value;
-					await this.plugin.saveSettings();
-				}),
-			);
+	async setControlValue(key: string, value: unknown): Promise<void> {
+		await super.setControlValue(key, value);
+		this.plugin.refreshViews();
 	}
 }
