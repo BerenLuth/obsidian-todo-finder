@@ -1,0 +1,9 @@
+{
+  "id": "todo-finder",
+  "name": "Todo Finder",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Browse your vault's folders, showing only notes with unchecked checkboxes.",
+  "author": "",
+  "isDesktopOnly": false
+}
